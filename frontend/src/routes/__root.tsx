@@ -1,5 +1,5 @@
 import { TanStackDevtools } from '@tanstack/react-devtools'
-import { Outlet, createRootRoute } from '@tanstack/react-router'
+import { Outlet, createRootRoute, useRouterState } from '@tanstack/react-router'
 import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools'
 import { AuthProvider } from '../context/AuthContext'
 
@@ -12,12 +12,14 @@ export const Route = createRootRoute({
 })
 
 function RootLayout() {
+  const pathname = useRouterState({ select: (state) => state.location.pathname })
+  const hideHeaderRoutes = new Set(['/', '/login', '/signup'])
   const showDevtools =
     import.meta.env.DEV && import.meta.env.VITE_ENABLE_DEVTOOLS === 'true'
 
   return (
     <AuthProvider>
-      <Header />
+      {!hideHeaderRoutes.has(pathname) && <Header />}
       <Outlet />
       {showDevtools && (
         <TanStackDevtools
