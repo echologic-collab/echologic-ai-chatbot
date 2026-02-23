@@ -344,7 +344,7 @@ function App() {
       <footer className="border-t border-indigo-200/10 bg-[#060913]/85">
         <div className="mx-auto flex w-full max-w-7xl flex-col items-center justify-between gap-5 px-4 py-8 text-sm text-slate-300 sm:flex-row sm:px-6">
           <div>
-            <p>© 2025 Echo Logic AI. All rights reserved.</p>
+            <p>© 2026 Echo Logic AI. All rights reserved.</p>
             <p className="mt-1 text-slate-400">Powered by Echo Logic AI</p>
           </div>
           <div className="flex items-center gap-5">
